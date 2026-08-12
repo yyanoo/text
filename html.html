@@ -1,0 +1,20 @@
+
+
+<h1>Method - ${escapeHtml(type)}</h1>
+<h1>URL - ${escapeHtml(url)}</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>URL</th>
+        </tr>
+    </thead>
+    <tbody>
+        ${pesticides.map((p) => `<tr>
+            <td>${escapeHtml(p.name)}</td>
+            <td>${escapeHtml(p.id)}</td>
+            <td>${escapeHtml(p.url)}</td>
+        </tr>`).join("")}
+    </tbody>
+</table>
