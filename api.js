@@ -17,7 +17,6 @@ const unwrapResponse = (payload, candidateKeys = ["data", "Data", "DATA", "resul
     if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
         return { data: payload };
     }
-
     const matchedKey = candidateKeys.find((key) => Object.hasOwn(payload, key));
     return matchedKey ? { data: payload[matchedKey], matchedKey } : { data: payload, matchedKey: null };
 };
@@ -33,11 +32,25 @@ const call_api = async (url, type, bodyjson) => {
     }
 }
 
+const query_api = async (url, type, data) => {
+    data = Array.isArray(data) ? data : [data];
+    const apitype = ["get", "post"];
+    if (!apitype.includes(type) && data == null) return;
+    for (let i = 0; i < 3; i++) {
+        console.log(data[i]);
+        // for (const bodyjson_string of bodyjson) {
+        //     for (const type of apitype)
+        //         await call_api(url, apitype, bodyjson_string);
+        // }
+    }
+}
+
 export const api = async (url, endpoint, type, query) => {
     const fullUrl = `${url}/${endpoint}`;
     const data = await call_api(fullUrl, type);
     if (data != null) {
         const { data: unwrappedData } = unwrapResponse(data);
+        query_api(fullUrl, type, unwrappedData);
         if (unwrappedData) return req_data.push({ type: type, endpoint: endpoint, apiResponse: unwrappedData });
     }
     else return bad_req_data.push({ type, error: "No data returned" });

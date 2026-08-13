@@ -97,7 +97,7 @@ ${query.map((key) => `
         <tr>
             <th>Parameter</th>
             <th>Type</th>
-            <th>IsNUll</th>
+            <th>IsNull</th>
             <th>Notes</th>
         </tr>
     </thead>
@@ -117,6 +117,7 @@ ${query.map((key) => `
         <tr>
             <th>Element</th>
             <th>Type</th>
+            <th>Notes</th>
         </tr>
     </thead>
     <tbody>
@@ -124,6 +125,7 @@ ${query.map((key) => `
             <tr>
                 <td>${escapeHtml(key)}</td>
                 <td>${escapeHtml(getElementType(rows[0][key]))}</td>
+                <td></td>
             </tr>
         `).join("")}
     </tbody>
@@ -137,20 +139,24 @@ ${query.map((key) => `
         <tr>
             <th>Status Code</th>
             <th>Error Message</th>
+            <th>Notes</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td>200</td>
             <td>OK</td>
+            <td></td>
         </tr>
         <tr>
             <td>404</td>
             <td>Not Found</td>
+            <td></td>
         </tr>
         <tr>
             <td>500</td>
             <td>Internal Server Error</td>
+            <td></td>
         </tr>
     </tbody>
 </body>
