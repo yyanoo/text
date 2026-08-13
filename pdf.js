@@ -69,27 +69,6 @@ ${pesticides.map((p) => {
         return `
 <h2>Method - ${escapeHtml(p.type).toUpperCase()}</h2>
 <h2>Url - ${escapeHtml(url)}/{${escapeHtml(p.endpoint)}}</h2>
-${query.map((key) => `
-<h2>Query Parameters</h2>
-<table>
-    <thead>
-        <tr>
-            <th>Parameter</th>
-            <th>Type</th>
-            <th>IsNUll</th>
-            <th>Notes</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>${escapeHtml(key.Parameter)}</td>
-            <td>${escapeHtml(key.Type)}</td>
-            <td>${escapeHtml(key.IsNUll)}</td>
-            <td>${escapeHtml(key.Notes)}</td>
-        </tr>
-    </tbody>
-</table>
-`).join("")}
 ${header.map((key) => `
 <h2>Headers</h2>
 <table>
@@ -107,6 +86,27 @@ ${header.map((key) => `
             <td>${escapeHtml(key.Description)}</td>
             <td>${escapeHtml(key.Required)}</td>
             <td>${escapeHtml(key.Values)}</td>
+        </tr>
+    </tbody>
+</table>
+`).join("")}
+${query.map((key) => `
+<h2>Query Parameters</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Type</th>
+            <th>IsNUll</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>${escapeHtml(key.Parameter)}</td>
+            <td>${escapeHtml(key.Type)}</td>
+            <td>${escapeHtml(key.IsNUll)}</td>
+            <td>${escapeHtml(key.Notes)}</td>
         </tr>
     </tbody>
 </table>
@@ -130,6 +130,29 @@ ${header.map((key) => `
 </table>
 `;
     }).join("")}
+
+<h2>Status Codes and Errors</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Status Code</th>
+            <th>Error Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>200</td>
+            <td>OK</td>
+        </tr>
+        <tr>
+            <td>404</td>
+            <td>Not Found</td>
+        </tr>
+        <tr>
+            <td>500</td>
+            <td>Internal Server Error</td>
+        </tr>
+    </tbody>
 </body>
 </html>
 `;
